@@ -457,12 +457,12 @@
       <div class="panel">
         <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
 
-        <h3>UDP Telemetry Ingest &amp; Ring-Buffer Dispatcher<span class="wip mono">in progress</span></h3>
+        <h3>UDP Telemetry Ingest &amp; with Loss Accounting<span class="wip mono">in progress</span></h3>
         <div class="metric-badge mono">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          design goal: the socket never blocks on parsing
+          design goal: Every datagram that reaches the receiver is either parsed or counted with a reason, and the receive path never waits on downstream work.
         </div>
-        <p class="desc">A multi-threaded C++ daemon that receives live binary telemetry over UDP, as from a drone or rocket at a ground station. Packets land in a lock-free ring buffer and a worker thread pool parses and dispatches them in real time, so the socket never blocks.</p>
+        <p class="desc">C++ UDP receiver for MAVLink telemetry with an SPSC ring buffer, plus a Python fault-injection harness that checks every dropped packet is accounted for.</p>
 
         <div class="tag-group mono">
           <span class="tag">C++20</span>
@@ -471,7 +471,7 @@
           <span class="tag">thread pool</span>
         </div>
 
-        <a class="repo-btn mono" href="https://github.com/Abigail-Diaz/UDP-Telemetry-Ingest-and-Ring-Buffer-Dispatcher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>view repository</a>
+        <a class="repo-btn mono" href="https://github.com/Abigail-Diaz/udp-telemetry-ingest" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>view repository</a>
       </div>
     </section>
 
