@@ -540,23 +540,31 @@
         <h2>Core capabilities</h2>
         <span class="mono">datasheet</span>
       </div>
-
+      <p class="mono">Items marked * are in active development in <a href="https://github.com/Abigail-Diaz/udp-telemetry-ingest">udp-telemetry-ingest</a>.</p>
       <div class="spec-sheet mono">
         <div class="spec-line">
           <span class="k">languages</span>
-          <span class="v">C++20, C, assembly-level fluency</span>
+          <span class="v">C++20 &amp; Python</span>
         </div>
         <div class="spec-line">
-          <span class="k">low-level</span>
-          <span class="v">memory alignment, struct packing, endianness, bitwise ops</span>
+          <span class="k">data</span>
+          <span class="v">SQL (MySQL)</span>
         </div>
         <div class="spec-line">
-          <span class="k">systems &amp; data</span>
-          <span class="v">DuckDB extension API, POSIX I/O (mmap, read), CMake</span>
+          <span class="k">protocols</span>
+          <span class="v">MAVLink framing, CRC validation*</span>
+        </div>
+        <div class="spec-line">
+          <span class="k">testing</span>
+          <span class="v">pytest fault injection, sanitizers: TSan, ASan, UBSan*</span>
+        </div>
+        <div class="spec-line">
+          <span class="k">concurrency</span>
+          <span class="v">std::atomic, SPSC ring buffer*</span>
         </div>
         <div class="spec-line">
           <span class="k">debugging</span>
-          <span class="v">gdb, valgrind, perf</span>
+          <span class="v">gdb, valgrind*</span>
         </div>
       </div>
     </section>
