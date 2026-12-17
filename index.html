@@ -451,27 +451,29 @@
     <section>
       <div class="section-head">
         <h2>Featured system</h2>
-        <span class="mono">project 1 of 3</span>
+        <span class="mono">project 1 of 2</span>
       </div>
 
       <div class="panel">
         <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
 
-        <h3>UDP Telemetry Ingest &amp; with Loss Accounting<span class="wip mono">in progress</span></h3>
+        <h3>C++ UDP Receiver with pytest suite<span class="wip mono">current</span></h3>
         <div class="metric-badge mono">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          design goal: Every datagram that reaches the receiver is either parsed or counted with a reason, and the receive path never waits on downstream work.
+          <!-- Design goal -->
         </div>
-        <p class="desc">C++ UDP receiver for MAVLink telemetry with an SPSC ring buffer, plus a Python fault-injection harness that checks every dropped packet is accounted for.</p>
+        <p class="desc">Direct C++20 UDP receiver using POSIX sockets with clean SIGINT/SIGTERM shutdown, strict --port validation (1–65535), and separated stdout JSON stats and stderr logs. Paired with a Python sender (harness/sender.py) and a pytest suite tested under standard and ASan/UBSan builds, plus single-run loopback checks on 1,000,000 packets comparing a bare receive loop (0 drops) against per-packet printing (30,890 drops, 3.1%).</p>
 
         <div class="tag-group mono">
           <span class="tag">C++20</span>
-          <span class="tag">lock-free</span>
+          <span class="tag">Python</span>
+          <span class="tag">pytest</span>
+          <span class="tag">sanitizers</span>
           <span class="tag">UDP</span>
-          <span class="tag">thread pool</span>
+          <span class="tag">systems programming</span>
         </div>
 
-        <a class="repo-btn mono" href="https://github.com/Abigail-Diaz/udp-telemetry-ingest" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>view repository</a>
+        <a class="repo-btn mono" href="https://github.com/Abigail-Diaz/udp-receiver" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>view repository</a>
       </div>
     </section>
 
@@ -479,35 +481,8 @@
     <section>
       <div class="section-head">
         <h2>Systems &amp; architecture</h2>
-        <span class="mono">projects 2 and 3</span>
+        <span class="mono">project 2 </span>
       </div>
-
-      <div class="grid2">
-
-        <div class="panel sys-card">
-          <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
-          <h3>DuckDB PX4 ULog Extension<span class="wip mono">in progress</span></h3>
-          <p class="desc">A native C++ DuckDB extension that reads raw PX4 binary drone flight logs (.ulg) directly into vectorized memory blocks using zero-copy memory mapping. Removes the Python/CSV conversion step that usually sits between a flight log and a query.</p>
-          <div class="tag-group mono">
-            <span class="tag">C++20</span>
-            <span class="tag">mmap</span>
-            <span class="tag">DuckDB C++ API</span>
-            <span class="tag">struct packing</span>
-          </div>
-          <a class="repo-btn mono" href="https://github.com/Abigail-Diaz/duckdb-ulog" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>view repository</a>
-          <button class="detail-toggle" aria-expanded="false" data-target="detail-ulog" type="button">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            <span>readout</span>
-          </button>
-          <div class="detail-panel" id="detail-ulog">
-            <div class="rows mono">
-              <div class="spec-row"><span class="k">input</span><span class="v">PX4 .ulg binary logs</span></div>
-              <div class="spec-row"><span class="k">access</span><span class="v">mmap, zero-copy</span></div>
-              <div class="spec-row"><span class="k">interface</span><span class="v">SQL table function</span></div>
-              <div class="spec-row"><span class="k">benchmark</span><span class="v">500MB in 180ms (~2.7 GB/s)</span></div>
-            </div>
-          </div>
-        </div>
 
         <div class="panel sys-card">
           <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
@@ -530,7 +505,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
